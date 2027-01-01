@@ -2,21 +2,19 @@
   --background-color: #0d1117;
 }
 
-body {
-  --bs-secondary-rgb: 139, 148, 158;
-  background-color: var(--background-color) !important;
+/* the typeface Insulink is set in; variable, weights 200 to 800 */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../font/atkinson-hyperlegible-next-latin.woff2") format("woff2");
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 65% -10%, rgba(60, 142, 247, 0.16), transparent 55%),
-    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) 0 0 / 28px 28px;
-  mask-image: radial-gradient(ellipse at 65% 0%, black, transparent 80%);
+body {
+  --bs-body-font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-secondary-rgb: 139, 148, 158;
+  background-color: var(--background-color);
 }
 
 body::-webkit-scrollbar {
@@ -28,7 +26,7 @@ body::-webkit-scrollbar-track {
 }
 
 body::-webkit-scrollbar-thumb {
-  background-color: dimgray !important;
+  background-color: dimgray;
   border-radius: 15px;
   border: 3px solid #212529;
 }

@@ -2,13 +2,116 @@
   --primary-color: #3c8ef7;
   --primary-color-button: #1b5fd1;
   --border-color: #4b4d55;
+  --muted-color: #8b949e;
   --background-color: #0d1117;
   --radius: 24px;
   --glow: 0 0 25px rgba(60, 142, 247, 0.25);
 }
 
 #website-content {
+  width: min(calc(750px), 90%);
+  margin-top: 10vh;
+  margin-bottom: 1vh;
+  margin-left: calc((30px + 450px + 100px) / 2);
   text-wrap: pretty;
+}
+
+@media(min-width: 1401px) {
+  #website-content {
+    width: clamp(750px, calc(100vw - 920px), 960px);
+  }
+}
+
+html[lang="de"] [lang="en"], html[lang="en"] [lang="de"] {
+  display: none;
+}
+
+/* language: a flag button that opens a small menu. It is in the page twice, in the top right corner on wide screens and in
+   the profile bar below 1400px: the profile card is transformed, so a fixed copy inside it would not stay in the corner */
+#website-language {
+  position: fixed;
+  top: 25px;
+  right: 45px;
+  z-index: 10;
+}
+
+/* a quiet button without an outline: small flag and chevron, a soft fill when hovered or open */
+.website-language-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 100px;
+  background: none;
+  color: var(--muted-color);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.website-language-toggle:hover, .website-language-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.website-language-toggle .website-icon {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.website-language-toggle[aria-expanded="true"] .website-icon {
+  transform: rotate(180deg);
+}
+
+.website-flag {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.website-language-menu .dropdown-menu {
+  --bs-dropdown-min-width: 150px;
+  --bs-dropdown-padding-y: 5px;
+  --bs-dropdown-bg: #161b22;
+  --bs-dropdown-border-color: #2a313c;
+  --bs-dropdown-border-radius: 10px;
+  --bs-dropdown-link-color: #e6edf3;
+  --bs-dropdown-link-hover-color: white;
+  --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-dropdown-link-active-color: white;
+  --bs-dropdown-link-active-bg: rgba(255, 255, 255, 0.12);
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.website-language-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+@media(min-width: 1401px) {
+  #website-profile .website-language-menu {
+    display: none;
+  }
+}
+
+@media(max-width: 1400px) {
+  #website-language {
+    display: none;
+  }
+}
+
+#home {
+  padding-top: 60px;
+}
+
+/* running text keeps the old column's measure when the column grows */
+#home > p, #website-about, .website-resume-entry-text {
+  max-width: 750px;
 }
 
 a:focus-visible, button:focus-visible {
@@ -20,6 +123,16 @@ a:focus-visible, button:focus-visible {
   color: var(--primary-color);
 }
 
+/* same box as the Font Awesome font glyphs these icons replaced */
+.website-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
 #website-profile {
   position: fixed;
   width: 450px;
@@ -29,6 +142,7 @@ a:focus-visible, button:focus-visible {
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   padding: 50px;
+  text-align: center;
 }
 
 #website-profile-picture {
@@ -41,12 +155,33 @@ a:focus-visible, button:focus-visible {
   background-color: #161e28;
 }
 
+#website-profile-details {
+  margin-bottom: 3rem;
+}
+
+#website-profile-details p:first-child {
+  margin-bottom: 1rem;
+}
+
+#website-profile-details a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#website-profile-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .website-profile-link {
   width: 50px;
   height: 50px;
   margin: 5px;
+  padding: 0;
   border-radius: 100%;
-  color: var(--border-color);
+  background: none;
+  color: var(--muted-color);
   border: 1px solid var(--border-color);
   transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
   display: flex;
@@ -78,6 +213,8 @@ a:focus-visible, button:focus-visible {
   color: white;
   font-size: 16px;
   font-weight: 500;
+  text-align: center;
+  text-decoration: none;
   box-shadow:
     0 0 20px rgba(60, 142, 247, 0.35),
     0 4px 10px rgba(0, 0, 0, 0.3);
@@ -102,10 +239,6 @@ a:focus-visible, button:focus-visible {
     padding: 40px;
   }
 
-  #website-content {
-    margin-left: calc((30px + 380px + 100px) / 2);
-  }
-
   #website-profile-picture {
     margin: 40px 0;
   }
@@ -121,10 +254,6 @@ a:focus-visible, button:focus-visible {
     padding: 30px;
   }
 
-  #website-content {
-    margin-left: calc((30px + 350px + 100px) / 2);
-  }
-
   #website-profile-picture {
     margin: 30px 0;
   }
@@ -134,54 +263,104 @@ a:focus-visible, button:focus-visible {
   }
 }
 
+/* below 1400px the card no longer fits beside the content: it becomes a short bar above it */
 @media(max-width: 1400px) {
   #website-profile {
     position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "picture name links" "picture details links";
+    column-gap: 20px;
+    align-items: center;
     width: min(calc(750px), 90%);
     transform: none;
-    margin: 5vh auto auto;
+    margin: 30px auto 0;
     left: 0;
+    padding: 16px 20px;
+    text-align: left;
+  }
+
+  #website-profile-name {
+    grid-area: name;
+    align-self: end;
+    font-size: 1.5rem;
   }
 
   #website-profile-picture {
-    width: min(calc(300px), 100%);
-    height: auto;
+    grid-area: picture;
+    width: 72px;
+    margin: 0;
+    border-radius: 16px;
+  }
+
+  #website-profile-details {
+    grid-area: details;
+    align-self: start;
+    margin: 4px 0 0;
+  }
+
+  #website-profile-details p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted-color);
+  }
+
+  /* the mail button sits right next to it */
+  #website-profile-details p:last-child, #website-profile-contact {
+    display: none;
+  }
+
+  #website-profile-links {
+    grid-area: links;
   }
 
   #website-content {
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-top: 40px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #home {
+    padding-top: 20px;
   }
 }
 
-#website-content {
-  width: min(calc(750px), 90%);
-  margin-top: 10vh;
-  margin-bottom: 1vh;
-  margin-left: calc((30px + 450px + 100px) / 2);
+@media(max-width: 600px) {
+  #website-profile {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "picture name" "picture details" "links links";
+    column-gap: 16px;
+  }
+
+  #website-profile-picture {
+    width: 64px;
+  }
+
+  #website-profile-links {
+    justify-content: flex-start;
+    margin: 14px 0 0 -5px;
+  }
+
+  .website-profile-link {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .website-section {
-  margin-bottom: 100px;
+  margin-bottom: 140px;
 }
 
-.website-section-headline {
-  margin-top: 40px !important;
-  margin-bottom: 40px !important;
-  padding: 15px 30px;
-  border-radius: 40px;
-  color: lightgrey;
-  border: 1px var(--border-color) solid;
-  width: fit-content;
+/* a heading for a block inside a section */
+.website-section-subtitle {
+  margin: 80px 0 40px;
+  font-size: 1.6rem;
 }
 
 .website-section-title {
-  margin-bottom: 60px !important;
+  margin-bottom: 60px;
   text-wrap: balance;
-}
-
-#home {
-  padding-top: 60px;
 }
 
 #website-title {
@@ -233,59 +412,31 @@ a:focus-visible, button:focus-visible {
 }
 
 .website-navigator-entry:hover .website-navigator-icon, .website-navigator-entry-active .website-navigator-icon {
-  color: var(--primary-color) !important;
+  color: var(--primary-color);
 }
 
 .website-navigator-icon {
   font-size: 18px;
-  color: var(--border-color);
+  color: var(--muted-color);
   transition-duration: 0.1s;
 }
 
-@media(min-width: 1400px) and (prefers-reduced-motion: no-preference) {
-  .website-animation-opacity, .website-animation-left, .website-animation-right, .website-animation-up, .website-animation-down, .website-animation-fly {
-    opacity: 0;
+@media(prefers-reduced-motion: no-preference) {
+  #website-title, #home > p, #website-statistics, #website-statistics-activity {
+    animation: website-animation-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --website-animation-from: translateY(40px);
   }
 
-  .website-animation-left {
-    --website-animation-from: translateX(-40px);
+  #home > p {
+    animation-delay: 0.1s;
   }
 
-  .website-animation-right {
-    --website-animation-from: translateX(40px);
+  #website-statistics {
+    animation-delay: 0.2s;
   }
 
-  .website-animation-up {
-    --website-animation-from: translateY(-30px);
-  }
-
-  .website-animation-down {
-    --website-animation-from: translateY(30px);
-  }
-
-  .website-animation-fly {
-    --website-animation-from: translateY(30px) scale(1.04);
-  }
-
-  .website-animation-show {
-    opacity: 1;
-    animation: website-animation-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-
-  .website-animation-delay-1 {
-    animation-delay: 0.08s;
-  }
-
-  .website-animation-delay-2 {
-    animation-delay: 0.16s;
-  }
-
-  .website-animation-delay-3 {
-    animation-delay: 0.24s;
-  }
-
-  .website-animation-delay-4 {
-    animation-delay: 0.32s;
+  #website-statistics-activity {
+    animation-delay: 0.3s;
   }
 
   .website-animation-stack .website-stack-layer {
@@ -317,6 +468,7 @@ a:focus-visible, button:focus-visible {
 #website-statistics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  margin-top: 70px;
   text-align: center;
 }
 
@@ -346,11 +498,8 @@ a:focus-visible, button:focus-visible {
 }
 
 #website-statistics-activity {
-  grid-column: span 3;
-  gap: 15px;
-  margin-top: 60px;
-  padding: 0;
-  border-left: none;
+  display: block;
+  margin-top: 50px;
 }
 
 #website-statistics-contributions {
@@ -367,6 +516,23 @@ a:focus-visible, button:focus-visible {
 
   .website-statistic-number {
     font-size: 36px;
+  }
+}
+
+/* the four-digit number needs the room on the narrowest phones */
+@media(max-width: 380px) {
+  /* "Softwareentwickler" and "zusammenarbeiten" are wider than the narrowest phones */
+  #website-title, #website-contact h2 {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .website-statistic {
+    padding: 5px 6px;
+  }
+
+  .website-statistic-number {
+    font-size: 28px;
   }
 }
 
@@ -410,13 +576,14 @@ a:focus-visible, button:focus-visible {
 
 .website-resume-entry-title {
   flex: 1;
-  margin: 0;
+  margin: 0 0 0.5rem;
 }
 
 .website-resume-entry-chevron {
   align-self: center;
   padding: 0 15px;
-  color: var(--border-color);
+  box-sizing: content-box;
+  color: var(--muted-color);
   transition-duration: 0.2s;
 }
 
@@ -492,89 +659,154 @@ a:focus-visible, button:focus-visible {
   color: var(--primary-color);
 }
 
-#website-testimonials .carousel-control-prev, #website-testimonials .carousel-control-next {
-  mix-blend-mode: difference;
-  color: white !important;
-  filter: none !important;
+@media(max-width: 600px) {
+  #website-resume-timeline {
+    padding-right: 0;
+  }
+
+  .website-resume-entry-toggle {
+    gap: 20px;
+  }
+
+  .website-resume-entry-title {
+    font-size: 1.35rem;
+  }
+
+  .website-resume-entry .website-resume-entry-time {
+    font-size: 0.95rem;
+  }
+
+  .website-resume-entry-chevron {
+    padding: 0 5px;
+  }
+
+  .website-resume-entry-text {
+    padding: 12px 10px 0 36px;
+  }
 }
 
 #website-testimonials {
-  overflow: hidden;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.website-testimonial {
+  scroll-snap-align: start;
+}
+
+#website-testimonials-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+
+#website-testimonials-dots {
+  display: flex;
+  gap: 8px;
+  margin-right: auto;
+  padding-left: 6px;
+}
+
+#website-testimonials-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--border-color);
+  transition: width 0.2s, background-color 0.2s;
+}
+
+#website-testimonials-dots .website-testimonials-dot-active {
+  width: 26px;
+  background: var(--primary-color);
+}
+
+.website-testimonial .blockquote {
+  margin: 24px 0 0;
+}
+
+.website-testimonial {
+  margin: 0;
+  padding: 35px 40px;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
 }
 
-#website-testimonials .carousel-inner {
-  display: flex;
-}
-
-#website-testimonials .carousel-item {
-  display: block;
-  flex: none;
-  float: none;
-  visibility: hidden;
-  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-#website-testimonials .carousel-item.active, #website-testimonials .carousel-item-next, #website-testimonials .carousel-item-prev {
-  visibility: visible;
-}
-
-#website-testimonials .carousel-item:not(.active):not(.carousel-item-start):not(.carousel-item-end) {
-  transition: none;
-}
-
-.website-testimonial {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  padding: 50px calc(15% - 10px);
-}
-
 @media(max-width: 600px) {
   .website-testimonial {
-    padding: 30px calc(15% - 10px);
+    padding: 24px;
+  }
+
+  .website-testimonial .blockquote {
+    font-size: 1.1rem;
   }
 }
 
+/* without the script, or with reduced motion, the logos are a plain wrapping row */
 #website-companies {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-@media(max-width: 850px) {
-  #website-companies {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media(max-width: 600px) {
-  #website-companies {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 24px;
 }
 
 .website-company {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 110px;
-  border-radius: var(--radius);
+  margin-right: 90px;
+  opacity: 0.75;
   filter: grayscale(1);
-  transition-duration: 0.2s;
+  transition: opacity 0.4s, filter 0.4s;
 }
 
 .website-company:hover {
-  background-color: rgba(60, 142, 247, 0.08);
+  opacity: 1;
   filter: grayscale(0);
 }
 
 .website-company-logo {
-  width: 65%;
-  height: 56px;
+  width: auto;
+  max-width: 210px;
+  height: 60px;
   object-fit: contain;
+}
+
+#website-companies-band {
+  overflow: hidden;
+  padding: 34px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+#website-companies.website-companies-moving {
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: website-companies-move 60s linear infinite;
+}
+
+@keyframes website-companies-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media(max-width: 600px) {
+  .website-company {
+    margin-right: 54px;
+  }
+
+  .website-company-logo {
+    max-width: 140px;
+    height: 40px;
+  }
+
+  #website-companies-band {
+    padding: 24px 0;
+  }
 }
 
 .website-company-logo-mono {
@@ -621,28 +853,68 @@ a:focus-visible, button:focus-visible {
   transform: rotateX(60deg) rotateZ(45deg) translate(-8px, -8px);
 }
 
+/* the tools are the content; the layer's name is a quiet caption above them */
+.website-stack-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted-color);
+  font-size: 13px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.website-stack-layer:hover .website-stack-label {
+  color: var(--primary-color);
+}
+
 .website-stack-tools {
   display: flex;
-  gap: 35px;
+  gap: 28px;
 }
 
 .website-stack-tool {
   display: flex;
   align-items: center;
   gap: 12px;
+  color: #e6edf3;
   font-size: 20px;
 }
 
 .website-stack-tool img {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
 }
 
-@media(max-width: 600px) {
+/* between phone and desktop the column is narrower than the three tools at full size */
+@media(max-width: 900px) {
+  .website-stack-layer {
+    gap: 40px;
+  }
+
+  .website-stack-plate {
+    margin: 0 20px;
+  }
+
+  .website-stack-tools {
+    gap: 20px;
+  }
+
+  .website-stack-tool {
+    gap: 10px;
+    font-size: 18px;
+  }
+
+  .website-stack-tool img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media(max-width: 700px) {
   .website-stack-layer {
     gap: 15px;
-    height: 58px;
+    height: 90px;
   }
 
   .website-stack-plate {
@@ -653,8 +925,16 @@ a:focus-visible, button:focus-visible {
     box-shadow: 10px 10px 0 #2a313c;
   }
 
-  .website-stack-tools {
+  .website-stack-content {
     flex: 1;
+  }
+
+  .website-stack-label {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .website-stack-tools {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
@@ -662,13 +942,14 @@ a:focus-visible, button:focus-visible {
 
   .website-stack-tool {
     flex-direction: column;
+    align-items: flex-start;
     gap: 4px;
     font-size: 11px;
   }
 
   .website-stack-tool img {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -699,6 +980,7 @@ a:focus-visible, button:focus-visible {
 
 .website-portfolio-tile img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-bottom: 1px solid var(--border-color);
@@ -720,10 +1002,6 @@ a:focus-visible, button:focus-visible {
 
 .website-portfolio-tile-wide {
   grid-column: span 4;
-}
-
-.website-portfolio-tile-half {
-  grid-column: span 3;
 }
 
 .website-portfolio-tile-phone {
@@ -754,10 +1032,6 @@ a:focus-visible, button:focus-visible {
 
   .website-portfolio-tile {
     grid-column: auto;
-  }
-
-  .website-portfolio-tile:last-child {
-    grid-column: span 2;
   }
 
   .website-portfolio-tile .website-portfolio-tile-phone img {
@@ -796,15 +1070,32 @@ a:focus-visible, button:focus-visible {
   padding: 0 10px;
 }
 
-.website-portfolio-project .carousel-item img {
+.website-portfolio-project .carousel-item img, .website-portfolio-single img {
+  height: auto;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
 }
 
+.website-portfolio-single {
+  padding: 0 10px;
+}
+
 .website-portfolio-project .carousel-control-prev, .website-portfolio-project .carousel-control-next {
   mix-blend-mode: difference;
-  color: white !important;
-  filter: none !important;
+  color: white;
+  filter: none;
+}
+
+.website-portfolio-count {
+  position: absolute;
+  right: 24px;
+  bottom: 14px;
+  padding: 2px 12px;
+  border-radius: 100px;
+  background: rgba(13, 17, 23, 0.8);
+  color: #c9d1d9;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .website-portfolio-project-skill {
@@ -859,31 +1150,72 @@ a:focus-visible, button:focus-visible {
 }
 
 #website-contact {
-  padding: 50px calc(15% - 10px);
+  padding: 70px 64px 60px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  background: radial-gradient(ellipse at 50% 130%, rgba(60, 142, 247, 0.15), transparent 60%);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(60, 142, 247, 0.28), transparent 55%),
+    radial-gradient(ellipse at 0% 110%, rgba(60, 142, 247, 0.1), transparent 50%);
 }
 
-#website-contact > .text-secondary {
+#website-contact .website-section-title {
+  margin-bottom: 20px;
+  font-size: 3.2rem;
+}
+
+#website-contact > p {
   max-width: 520px;
+  margin-bottom: 44px;
+  font-size: 1.15rem;
+}
+
+#website-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 30px;
 }
 
 #website-contact-button {
   width: fit-content;
-  margin-top: 40px;
+  margin: 0;
   padding: 18px 44px;
   font-size: 18px;
-  text-decoration: none;
 }
 
 #website-contact-button:hover {
   transform: translateY(-2px);
 }
 
+#website-contact-mail {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--muted-color);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+#website-contact-mail:hover {
+  border-color: var(--primary-color);
+  color: white;
+}
+
+#website-contact-links {
+  display: flex;
+  margin-left: auto;
+}
+
 @media(max-width: 600px) {
   #website-contact {
-    padding: 30px calc(15% - 10px);
+    padding: 36px 24px 30px;
+  }
+
+  #website-contact .website-section-title {
+    font-size: 2.1rem;
+  }
+
+  #website-contact-links {
+    margin-left: -5px;
   }
 }
 
@@ -900,6 +1232,7 @@ a:focus-visible, button:focus-visible {
 
 .website-portfolio-project .carousel-item .website-portfolio-screens img {
   width: 28%;
+  height: auto;
   min-width: 0;
   border: 0;
   border-radius: 6%/3%;
