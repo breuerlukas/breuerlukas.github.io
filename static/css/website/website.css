@@ -886,16 +886,42 @@ a:focus-visible, button:focus-visible {
   object-fit: contain;
 }
 
+/* above phone width the stack is mirrored: the tools start at the column's left edge, the plates stand at its right edge,
+   and a fine line leads from each row to its plate, taking up whatever width is left between them */
+@media(min-width: 701px) {
+  .website-stack-layer {
+    flex-direction: row-reverse;
+    gap: 6px;
+  }
+
+  .website-stack-content {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 22px;
+    align-items: center;
+  }
+
+  .website-stack-label, .website-stack-tools {
+    grid-column: 1;
+  }
+
+  .website-stack-content::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color) 40%);
+  }
+
+  .website-stack-layer:hover .website-stack-content::after {
+    background: linear-gradient(to right, transparent, var(--primary-color) 40%);
+  }
+}
+
 /* between phone and desktop the column is narrower than the three tools at full size */
 @media(max-width: 900px) {
-  .website-stack-layer {
-    gap: 40px;
-  }
-
-  .website-stack-plate {
-    margin: 0 20px;
-  }
-
   .website-stack-tools {
     gap: 20px;
   }
