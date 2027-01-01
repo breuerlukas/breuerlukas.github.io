@@ -16,6 +16,7 @@ Contact: contact@lukasbreuer.de
 
 - [Insulink](https://insulink.de/): Fully open-source glucose ecosystem with an app, a browser panel, a self-hostable API and a predictor. Not a medical device
 - [PodDeck](https://github.com/poddeck): Open-source platform for observing and managing Kubernetes clusters
+- [Clarity](https://github.com/breuerlukas/clarity): Self-hosted overview of your bank accounts and spending, read through the open banking interface (PSD2)
 - [Dulno](https://github.com/dulno): Digital stamp cards as an app, replacing paper stamp cards
 - [Wing](https://github.com/breuerlukas/wing/): Autopilot for remote-controlled aircraft, written in C++ for Arduino
 - [Taskwolf](https://github.com/taskwolf-net): Automation platform for everyday processes, discontinued
